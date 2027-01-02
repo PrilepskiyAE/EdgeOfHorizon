@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
 public class PlayerController : MonoBehaviour
@@ -11,7 +10,9 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movement Settings")]
     [SerializeField] private float _speed = 10f;
-    [SerializeField] private float _rotationSpeed = 5f;
+    [SerializeField] private float _rotationSpeed = 365f;
+    [Header("Player AnimationController")]
+    [SerializeField] private PlayerAnimationController _animation;
 
     private Rigidbody _rb;
     private Vector2 _moveInput;
@@ -19,7 +20,7 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-       _rb = GetComponent<Rigidbody>();
+        _rb = GetComponent<Rigidbody>();
     }
 
     private void OnEnable()
@@ -44,6 +45,7 @@ public class PlayerController : MonoBehaviour
     {
         HandleRotation();
         HandleMovement();
+        _animation.IsMoving = _moveInput.sqrMagnitude > 0.01f;
     }
 
     private void HandleRotation()
